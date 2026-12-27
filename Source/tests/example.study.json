@@ -1,0 +1,32 @@
+{
+  "semester": "Semester 1",
+  "course": "Genetics & Evolution",
+  "week": 0,
+  "lecture": "回顾 · Heritability（遗传力）",
+  "notes": "这是一份练习用的收件样例，按你以前问过的问题整理。周次留空，之后可以编辑。\n\nH² = Vɢ / Vₚ，h² = Vₐ / Vₚ。两者都描述特定环境中一个群体内的表型差异。",
+  "doubts": [
+    {
+      "question": "为什么 narrow-sense heritability（狭义遗传力）只看 additive effects（加性效应）？",
+      "answer": "在经典数量遗传模型中，加性遗传方差反映可由亲代等位基因的平均效应预测的差异。显性和上位效应取决于具体组合，这些组合可能在子代中重新排列。"
+    }
+  ],
+  "cards": [
+    {
+      "front": "Broad-sense heritability（广义遗传力）和 h² 的分子分别是什么？",
+      "back": "H² 用总遗传方差 Vɢ，h² 用加性遗传方差 Vₐ。两者分母都是表型方差 Vₚ。"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "某群体 Vₚ = 100，Vɢ = 60，Vₐ = 35。狭义遗传力 h² 是多少？",
+      "options": [
+        "0.60",
+        "0.35",
+        "0.25",
+        "0.65"
+      ],
+      "correct": 1,
+      "explanation": "h² = Vₐ / Vₚ = 35 / 100 = 0.35。0.60 是这道题里的广义遗传力。"
+    }
+  ]
+}

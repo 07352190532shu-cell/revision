@@ -1,0 +1,20 @@
+assert.equal(p.catalog.length,4)
+await click('go:book');assert(str().includes('Microorganisms'))
+let pack={semester:'Semester 2',course:'MII2',week:2,lecture:'Practice',notes:'a < b',doubts:[{question:'WHY?',answer:'because'}],cards:[{front:'A',back:'B'}],quiz:[{question:'Why?',options:['a','b','c','d'],correct:0,explanation:'A'}]}
+let l=addMaterial(p,pack,'abc')
+assert.equal(l.course,MII);assert.equal(p.catalog.length,4);assert(valid(p))
+assert(!addMaterial(p,pack,'abc'));addMaterial(p,pack);assert.equal(l.doubts.length,1)
+await click('lesson:'+l.id);assert(str().includes('a &lt; b'))
+await click('practice:card');assert.equal(cards().length,1)
+await click('lesson:'+l.id);await click('practice:quiz');assert.equal(qList().length,1)
+await click('lesson:'+l.id)
+await testForm('note',{notes:'my notes'})
+assert.equal(l.notes,'my notes')
+await testForm('doubt',{question:'test',answer:'x'});assert.equal(l.doubts.length,2)
+await testForm('turnCard:'+l.doubts[1].id,{name:'test',notes:'x',lectureId:l.id,course:MII})
+assert.equal(under(l).length,3)
+await click('go:inbox');assert(str().includes('学习收件箱'))
+const fileObj={kind:'file',getFile:async()=>new Blob([JSON.stringify({...pack,lecture:'from folder'})])}
+inboxFolder={queryPermission:async()=>'granted',entries:async function*(){yield ['a.study.json',fileObj];yield ['b.json',fileObj]}}
+await folderScan();await folderScan();assert.equal(p.lectures.filter(x=>x.name==='from folder').length,1)
+assert(valid(p));p=fresh('Susan',true);schema(p);save();render()
